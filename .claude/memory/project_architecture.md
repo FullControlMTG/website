@@ -16,10 +16,14 @@ Next.js 15 (App Router) + React 19 + Tailwind CSS v4. Server-rendered, Docker de
 - **next/font/google** — Space Grotesk + Inter self-hosted at build time (no Google CDN)
 - **js-yaml** — YAML frontmatter parsing (server-side, no browser Buffer issue)
 - **marked** — markdown body → HTML in deck detail and blog post pages, extended with `[[Card Name]]` card reference syntax via `src/lib/parseMarkdown.js`
-- **`output: 'standalone'`** — minimal Docker image; `src/data/` and `.cache/` explicitly copied in Dockerfile
+- **`output: 'standalone'`** — minimal Docker image; `content/` and `.cache/` explicitly copied in Dockerfile (`COPY --from=build /app/content ./content`), and `next.config.mjs` `outputFileTracingIncludes` traces `./content/**/*`
 
 ## File structure
 ```
+content/                  All site content, one folder per item (see data_format.md)
+  decks/{slug}/           index.md + optional deck.txt + optional img/
+  blog/{slug}/            index.md + optional img/
+  videos/{slug}/          index.md + optional img/ (engine type key is still `content`)
 src/
   app/                    Next.js App Router
     layout.jsx            Root layout (site-wide metadata + viewport themeColor)
@@ -32,6 +36,7 @@ src/
     blog/page.jsx         Blog gallery
     blog/[slug]/page.jsx  Blog post
     content/page.jsx      Video gallery
+    data/[type]/[slug]/img/[file]/route.js  Static route handler serving content/<folder>/<slug>/img/<file> at /data/...
     products/ about/ support/ contact/
     contact/ContactForm.jsx  'use client' form component
   components/
@@ -42,12 +47,9 @@ src/
                           MarkdownContent ('use client' — renders HTML with card hover previews)
                           ShareButton ('use client' — native share sheet / copy-link fallback)
     deck/                 CardStack ('use client'), DeckSpread ('use client'), DecklistViewer (server), CardFace (shared image/fallback renderer)
-  data/
-    decks/{slug}/         index.md + optional deck.txt + (assets in public/data/...)
-    blog/{slug}/          index.md
-    content/{slug}/       index.md
   lib/
     markdown.js           Server-only fs-based data layer (includes readDeckTxt)
+    contentPaths.js       Server-only content paths + image resolution (CONTENT_DIR, itemDir, assetUrl, assetFileFromUrl, resolveLocalImage); no Next imports
     moxfield.js           Server-only Moxfield fetch + parse
     parseDeckTxt.js       Parses deck.txt into the same shape as buildDecklist()
     scryfall.js           Server-only Scryfall image enrichment for deck.txt cards
@@ -59,8 +61,7 @@ scripts/
   warm-cache.js           Prebuild script — populates .cache/scryfall-cards.json before next build
 .cache/
   scryfall-cards.json     Gitignored. Maps card name → Scryfall image URL. Baked into Docker image.
-public/
-  data/                   Local image assets (mirrors src/data/ slug structure)
+public/                   Static files only (content images are served from content/, not public/)
 ```
 
 ## Routing
@@ -105,7 +106,7 @@ Fonts injected via CSS variables `--font-display` and `--font-sans` from `next/f
 
 ## Scryfall cache lifecycle
 `.cache/scryfall-cards.json` maps card name → Scryfall image URL.
-- **Build time:** `prebuild` populates it for all `deck.txt` cards before `next build` runs
+- **Build time:** `prebuild` populates it for all `content/decks/*/deck.txt` cards before `next build` runs
 - **Docker image:** `.cache/` copied from build stage into serve stage — baked in, available from first request
 - **Dev:** populated lazily on first page visit per missing card
 - **Runtime writes:** ephemeral — lost on next `docker compose up --build`. Rebuild to persist new cards.
