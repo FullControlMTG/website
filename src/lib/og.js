@@ -1,6 +1,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import sharp from 'sharp';
+import { IMAGE_EXTS, assetFileFromUrl } from './contentPaths.js';
 
 export const OG_SIZE = { width: 1200, height: 630 };
 // JPEG, not Satori's PNG: a photo-like 1200x630 PNG is ~0.8-1.2 MB, which some crawlers drop
@@ -9,17 +10,18 @@ export const OG_CONTENT_TYPE = 'image/jpeg';
 const JPEG_QUALITY = 80;
 const JPEG_BACKGROUND = '#0d0d1a';
 
-const PUBLIC_DIR = path.join(process.cwd(), 'public');
 const FONT_PATH = path.join(process.cwd(), 'src/assets/fonts/SpaceGrotesk-Bold.ttf');
-const MIME_TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
+// Satori only decodes PNG and JPEG, so other local formats yield null.
+const OG_MIME_TYPES = new Set(['image/png', 'image/jpeg']);
 
 export async function loadOgImageSrc(imagePath) {
   if (typeof imagePath !== 'string') return null;
   if (/^https?:\/\//i.test(imagePath)) return imagePath;
 
-  const filePath = path.join(PUBLIC_DIR, imagePath);
-  const mime = MIME_TYPES[path.extname(filePath).toLowerCase()];
-  if (!mime || !filePath.startsWith(PUBLIC_DIR + path.sep)) return null;
+  const filePath = assetFileFromUrl(imagePath);
+  if (!filePath) return null;
+  const mime = IMAGE_EXTS[path.extname(filePath).toLowerCase()];
+  if (!OG_MIME_TYPES.has(mime)) return null;
 
   try {
     const data = await fs.readFile(filePath);

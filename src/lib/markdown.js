@@ -1,8 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import yaml from 'js-yaml';
-
-const DATA_DIR = path.join(process.cwd(), 'src/data');
+import { CONTENT_DIR, CONTENT_TYPES, itemDir, resolveLocalImage } from './contentPaths.js';
 
 // js-yaml used directly instead of gray-matter to avoid its Node.js Buffer dependency.
 function parseFrontmatter(rawContent) {
@@ -14,25 +13,33 @@ function parseFrontmatter(rawContent) {
   };
 }
 
-// Local image fields starting with './' are resolved to public URLs.
-// Place corresponding files at public/data/{type}/{slug}/assets/{filename}.
+// Local images ('./img/<file>') live in content/<folder>/<slug>/img/ and resolve to
+// /data/<folder>/<slug>/img/<file>. A missing file drops the field so consumers render fallbacks.
 const IMAGE_FIELDS = ['image', 'coverImage', 'thumbnail'];
+const BODY_IMAGE_RE = /(!\[[^\]]*\]\()(\.\/img\/[^)\s]+)((?:\s+"[^"]*")?\))/g;
 
-function resolveAsset(type, slug, value) {
-  if (typeof value !== 'string' || !value.startsWith('./')) return value;
-  return `/data/${type}/${slug}/${value.slice(2)}`;
+function resolveImageFields(type, slug, frontmatter) {
+  for (const field of IMAGE_FIELDS) {
+    if (!frontmatter[field]) continue;
+    const resolved = resolveLocalImage(type, slug, frontmatter[field]);
+    if (resolved === undefined) delete frontmatter[field];
+    else frontmatter[field] = resolved;
+  }
+}
+
+function resolveBodyImages(type, slug, body) {
+  return body.replace(BODY_IMAGE_RE, (_image, open, ref, close) => {
+    const resolved = resolveLocalImage(type, slug, ref);
+    return resolved === undefined ? '' : `${open}${resolved}${close}`;
+  });
 }
 
 function parseFile(type, slug) {
-  const filePath = path.join(DATA_DIR, type, slug, 'index.md');
+  const filePath = path.join(itemDir(type, slug), 'index.md');
   const raw = fs.readFileSync(filePath, 'utf-8');
-  const { data: frontmatter, content: body } = parseFrontmatter(raw);
-
-  for (const field of IMAGE_FIELDS) {
-    if (frontmatter[field]) {
-      frontmatter[field] = resolveAsset(type, slug, frontmatter[field]);
-    }
-  }
+  const { data: frontmatter, content } = parseFrontmatter(raw);
+  resolveImageFields(type, slug, frontmatter);
+  const body = resolveBodyImages(type, slug, content);
 
   if (type === 'content' && frontmatter.youtubeUrl && !frontmatter.youtubeId) {
     const match = frontmatter.youtubeUrl.match(/[?&]v=([^&]+)/);
@@ -51,7 +58,7 @@ function parseFile(type, slug) {
 // Single source of truth for all published content.
 // All exported getters flow through here — published: false items never surface.
 function readPublished(type) {
-  const dir = path.join(DATA_DIR, type);
+  const dir = path.join(CONTENT_DIR, CONTENT_TYPES[type]);
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir, { withFileTypes: true })
@@ -113,7 +120,7 @@ export function getRecentItems(limit = 15) {
 }
 
 export function readDeckTxt(slug) {
-  const filePath = path.join(DATA_DIR, 'decks', slug, 'deck.txt');
+  const filePath = path.join(itemDir('decks', slug), 'deck.txt');
   if (!fs.existsSync(filePath)) return null;
   return fs.readFileSync(filePath, 'utf-8');
 }

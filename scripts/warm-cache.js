@@ -11,7 +11,7 @@ const MAX_RETRIES = 4;
 const BASE_BACKOFF_MS = 1000;
 const MAX_BACKOFF_MS = 30_000;
 
-const DATA_DIR = path.join(__dirname, '..', 'src', 'data', 'decks');
+const DATA_DIR = path.join(__dirname, '..', 'content', 'decks');
 const CACHE_DIR = path.join(__dirname, '..', '.cache');
 const CACHE_FILE = path.join(CACHE_DIR, 'scryfall-cards.json');
 

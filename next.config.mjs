@@ -2,7 +2,7 @@
 const nextConfig = {
   output: 'standalone',
   outputFileTracingIncludes: {
-    '/**': ['./src/data/**/*'],
+    '/**': ['./content/**/*'],
   },
   images: {
     remotePatterns: [
