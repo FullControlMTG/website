@@ -4,6 +4,8 @@ import { getAllPosts, getPostBySlug } from '@/lib/markdown';
 import { parseMarkdown } from '@/lib/parseMarkdown';
 import MarkdownContent from '@/components/ui/MarkdownContent';
 import TagBadge from '@/components/ui/TagBadge';
+import { SITE_NAME } from '@/lib/site';
+import { toIsoDate } from '@/lib/blogEmbed';
 
 export const dynamicParams = false;
 
@@ -15,7 +17,22 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
-  return { title: `${post.frontmatter.title} — FullControlMTG` };
+  const { title, description, author, publishedOn } = post.frontmatter;
+  return {
+    title: `${title} — FullControlMTG`,
+    description,
+    openGraph: {
+      siteName: SITE_NAME,
+      locale: 'en_US',
+      title,
+      description,
+      type: 'article',
+      url: `/blog/${slug}`,
+      publishedTime: toIsoDate(publishedOn),
+      ...(author && { authors: [author] }),
+    },
+    twitter: { card: 'summary_large_image', title, description },
+  };
 }
 
 export default async function BlogPostPage({ params }) {

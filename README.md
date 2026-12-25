@@ -210,6 +210,7 @@ Links shared on Discord, iMessage, social apps, etc. render a preview card from 
 - **Embed images** use the Next.js `opengraph-image.jsx` file convention (`next/og` `ImageResponse`); Next adds `og:image`/`twitter:image` automatically, so pages don't set `openGraph.images`. `src/app/opengraph-image.jsx` is the site default. Every embed image must be statically generated — check for `○`/`●` in the `next build` route table. `src/lib/og.js` provides `OG_SIZE`, `loadOgImageSrc()` (turns `/data/...` assets into data URLs) and `loadDisplayFont()` (Space Grotesk Bold).
 - A page-level `openGraph` object **replaces** the root one rather than merging, so repeat `siteName`/`type`/`locale` if you set it. The same goes for `twitter`: repeat `card: 'summary_large_image'`.
 - **Deck pages** (`src/app/decks/[slug]/`): `opengraph-image.jsx` shows the deck's cover `image` letterboxed on navy (or the title on navy when there is no image). Deck pages use the site-wide brand theme color (the Discord side bar).
+- **Blog posts** get `src/app/blog/[slug]/opengraph-image.jsx`: the cover image under a navy overlay, with the title, author/date and wordmark on top (plain brand gradient when there is no cover). Text helpers live in `src/lib/blogEmbed.js`.
 - `src/app/icon.jsx` and `src/app/apple-icon.jsx` generate the favicon and touch icon.
 
 ## Theme
