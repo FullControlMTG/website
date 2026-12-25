@@ -4,7 +4,8 @@ import { getAllPosts, getPostBySlug } from '@/lib/markdown';
 import { parseMarkdown } from '@/lib/parseMarkdown';
 import MarkdownContent from '@/components/ui/MarkdownContent';
 import TagBadge from '@/components/ui/TagBadge';
-import { SITE_NAME } from '@/lib/site';
+import ShareButton from '@/components/ui/ShareButton';
+import { SITE_NAME, absoluteUrl } from '@/lib/site';
 import { toIsoDate } from '@/lib/blogEmbed';
 
 export const dynamicParams = false;
@@ -65,7 +66,7 @@ export default async function BlogPostPage({ params }) {
         {fm.title}
       </h1>
 
-      <div className="flex items-center gap-2 mb-8 text-sm text-slate-500">
+      <div className="flex flex-wrap items-center gap-2 mb-8 text-sm text-slate-500">
         {fm.author && <span className="text-slate-400">{fm.author}</span>}
         {fm.author && fm.publishedOn && <span>·</span>}
         {fm.publishedOn && (
@@ -86,6 +87,13 @@ export default async function BlogPostPage({ params }) {
             </span>
           </>
         )}
+        <ShareButton
+          url={absoluteUrl(`/blog/${slug}`)}
+          title={fm.title}
+          text={fm.description}
+          label="Share"
+          className="ml-auto"
+        />
       </div>
 
       {bodyHtml && (

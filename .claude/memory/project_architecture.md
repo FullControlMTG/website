@@ -40,6 +40,7 @@ src/
                           HeroCarousel ('use client')
                           DeckGallery, BlogGallery, ContentGallery ('use client' — search/filter)
                           MarkdownContent ('use client' — renders HTML with card hover previews)
+                          ShareButton ('use client' — native share sheet / copy-link fallback)
     deck/                 CardStack ('use client'), DeckSpread ('use client'), DecklistViewer (server), CardFace (shared image/fallback renderer)
   data/
     decks/{slug}/         index.md + optional deck.txt + (assets in public/data/...)
@@ -51,6 +52,7 @@ src/
     parseDeckTxt.js       Parses deck.txt into the same shape as buildDecklist()
     scryfall.js           Server-only Scryfall image enrichment for deck.txt cards
     site.js               SITE_URL / SITE_NAME / SITE_DESCRIPTION / BRAND_THEME_COLOR + absoluteUrl()
+    share.js              shareOrCopy(navigator, { url, title, text }) — logic behind ShareButton
     og.js                 Server-only OG image helpers (OG_SIZE, loadOgImageSrc, loadDisplayFont)
   assets/fonts/           SpaceGrotesk-Bold.ttf + OFL.txt (for next/og rendering)
 scripts/
@@ -77,7 +79,7 @@ public/
 
 ## Server vs Client components
 - **Server**: all pages, Footer, DeckCard, BlogCard, VideoCard, TagBadge, LoadingSpinner, DecklistViewer
-- **Client** (`'use client'`): Header (mobile menu), HeroCarousel (interval), CardStack (hover JS), DeckSpread (ResizeObserver + column layout), DeckGallery/BlogGallery/ContentGallery (search/filter state), ContactForm (mailto link), MarkdownContent (card hover previews)
+- **Client** (`'use client'`): Header (mobile menu), HeroCarousel (interval), CardStack (hover JS), DeckSpread (ResizeObserver + column layout), DeckGallery/BlogGallery/ContentGallery (search/filter state), ContactForm (mailto link), MarkdownContent (card hover previews), ShareButton (navigator.share / clipboard)
 
 ## Theme tokens (src/app/globals.css)
 | Token                 | Value     | Role                        |

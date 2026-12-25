@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import TagBadge from './TagBadge';
+import ShareButton from './ShareButton';
 
 export default function VideoCard({ item }) {
   const { slug, frontmatter: fm } = item;
@@ -54,14 +55,19 @@ export default function VideoCard({ item }) {
               ))}
             </div>
           )}
-          {fm.relatedDeckSlug && (
-            <Link
-              href={`/decks/${fm.relatedDeckSlug}`}
-              className="text-xs text-[#7dd3fc] hover:text-[#bae6fd] transition-colors shrink-0 ml-2"
-            >
-              View Deck →
-            </Link>
-          )}
+          <div className="flex items-center gap-2 shrink-0 ml-auto pl-2">
+            {fm.relatedDeckSlug && (
+              <Link
+                href={`/decks/${fm.relatedDeckSlug}`}
+                className="text-xs text-[#7dd3fc] hover:text-[#bae6fd] transition-colors"
+              >
+                View Deck →
+              </Link>
+            )}
+            {fm.youtubeUrl && (
+              <ShareButton url={fm.youtubeUrl} title={fm.title} text={fm.description} />
+            )}
+          </div>
         </div>
       </div>
     </div>

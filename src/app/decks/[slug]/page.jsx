@@ -8,7 +8,8 @@ import { parseDeckTxt } from '@/lib/parseDeckTxt';
 import { enrichWithScryfallImages } from '@/lib/scryfall';
 import DecklistViewer from '@/components/deck/DecklistViewer';
 import TagBadge from '@/components/ui/TagBadge';
-import { SITE_NAME } from '@/lib/site';
+import ShareButton from '@/components/ui/ShareButton';
+import { SITE_NAME, absoluteUrl } from '@/lib/site';
 
 export const dynamicParams = false;
 
@@ -76,9 +77,17 @@ export default async function DeckDetailPage({ params }) {
           />
         )}
         <div className="relative p-8 md:p-12">
-          <span className="inline-block rounded-full bg-[#0f3460] px-3 py-0.5 text-xs font-semibold text-[#7dd3fc] mb-4">
-            {fm.category}
-          </span>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <span className="inline-block rounded-full bg-[#0f3460] px-3 py-0.5 text-xs font-semibold text-[#7dd3fc]">
+              {fm.category}
+            </span>
+            <ShareButton
+              url={absoluteUrl(`/decks/${slug}`)}
+              title={fm.title}
+              text={fm.description}
+              label="Share"
+            />
+          </div>
           <h1 className="font-display text-3xl md:text-4xl font-bold text-white mb-3">{fm.title}</h1>
           {fm.tags?.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-4">
