@@ -50,19 +50,29 @@ function ExploreTile({ href, label, count, noun, blurb, accent }) {
   return (
     <Link
       href={href}
-      className="group flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#1a1a2e] p-4 sm:gap-6 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/30"
+      className="group flex flex-col gap-2 rounded-2xl border border-white/10 bg-[#1a1a2e] p-3 sm:p-4 transition-all duration-300 hover:-translate-y-1 hover:border-white/30"
     >
-      <div>
-        <span className={`text-xs font-semibold uppercase tracking-widest ${accent}`}>{label}</span>
-        <p className="mt-3 hidden text-sm text-slate-400 leading-relaxed sm:block">{blurb}</p>
-      </div>
-      <div className="flex items-baseline justify-between">
-        <span className="font-display text-2xl sm:text-3xl font-bold text-white">
-          {count}
-          <span className="ml-2 hidden text-sm font-normal text-slate-500 sm:inline">{noun}</span>
+      <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+        <span className={`inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-widest ${accent}`}>
+          {label}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="hidden h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 sm:block"
+          >
+            <path d="M6 3l5 5-5 5" />
+          </svg>
         </span>
-        <span className="hidden text-sm text-[#7dd3fc] group-hover:text-[#bae6fd] transition-colors sm:inline">→</span>
+        <span className="text-xs text-slate-500">
+          {count} {noun}
+        </span>
       </div>
+      <p className="hidden text-sm text-slate-400 leading-relaxed sm:block">{blurb}</p>
     </Link>
   );
 }
@@ -77,8 +87,6 @@ export default function Landing() {
 
   const heroSlides = getRecentItems(15);
 
-  const formats = [...new Set(allDecks.map((d) => d.frontmatter.category).filter(Boolean))];
-
   return (
     <div className="overflow-x-hidden">
       <HeroCarousel slides={heroSlides} />
@@ -86,20 +94,20 @@ export default function Landing() {
       <section className="mx-auto max-w-7xl px-6 pt-14">
         <div className="mb-8 max-w-2xl">
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
-            Take <span className="text-[#7dd3fc]">full control</span> of the game.
+            <span className="text-[#7dd3fc]">Full Control</span>, all the time.
           </h2>
           <p className="text-slate-400 leading-relaxed">
-            Curated decklists, deck techs, and strategy writing for players who want to understand
-            their lines and play with intention.
+            Curated decklists, deck techs, and strategy writing from the FullControlMTG team
+            community. Know your lines and play with intention!
           </p>
         </div>
-        <div className="grid grid-cols-3 gap-3 sm:gap-4">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
           <ExploreTile
             href="/decks"
             label="Decklists"
             count={allDecks.length}
             noun="decks"
-            blurb={formats.length ? `Maintained lists across ${formats.join(', ')}.` : 'Maintained, competitive lists.'}
+            blurb="Decks that the FullControlMTG team plays and loves, across a variety of Magic's formats."
             accent="text-[#7dd3fc]/80"
           />
           <ExploreTile
@@ -107,7 +115,7 @@ export default function Landing() {
             label="Videos"
             count={allContent.length}
             noun="videos"
-            blurb="Deck techs and gameplay breakdowns on YouTube."
+            blurb="Deck techs and gameplay breakdowns by FullControlMTG on YouTube. Learn the ins an outs of a list before committing to it in your collection!"
             accent="text-[#e94560]/80"
           />
           <ExploreTile
@@ -115,7 +123,7 @@ export default function Landing() {
             label="Blog"
             count={allPosts.length}
             noun="articles"
-            blurb="Deep dives on archetype history, combo timing, and strategy."
+            blurb="Deep dives on anything and everything MTG, from the history of archetypes to analysis on play patterns and general strategy."
             accent="text-[#4ecdc4]/80"
           />
         </div>
@@ -155,23 +163,23 @@ export default function Landing() {
       )}
 
       <section className="mx-auto max-w-7xl px-6 pt-20">
-        <div className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-gradient-to-br from-[#16213e] to-[#0f3460]/60 p-8 md:flex-row md:items-center md:justify-between md:p-10">
+        <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-gradient-to-br from-[#16213e] to-[#0f3460]/60 p-5 md:flex-row md:items-center md:justify-between md:p-6">
           <div className="max-w-xl">
-            <h2 className="font-display text-2xl font-bold text-white mb-2">Enjoying the content?</h2>
+            <h2 className="font-display text-xl font-bold text-white mb-1">Enjoying the content?</h2>
             <p className="text-slate-300 leading-relaxed">
               Learn more about FullControlMTG, or help keep the decklists and videos coming.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex shrink-0 flex-wrap gap-2">
             <Link
               href="/about"
-              className="rounded-lg border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:border-white/50 transition-colors"
+              className="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:border-white/50 transition-colors"
             >
               About Us
             </Link>
             <Link
               href="/support"
-              className="rounded-lg bg-[#e94560] px-6 py-3 text-sm font-semibold text-white hover:bg-[#c73652] transition-colors"
+              className="rounded-lg bg-[#e94560] px-4 py-2 text-sm font-semibold text-white hover:bg-[#c73652] transition-colors"
             >
               Support Us
             </Link>
