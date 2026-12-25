@@ -41,7 +41,9 @@ Uniform, stacked sections that reflow cleanly at any width (the old asymmetric b
 - Embed images use the `opengraph-image.jsx` file convention and must be statically generated at build; pages never set `openGraph.images` by hand.
 - Theme color goes through `viewport` / `generateViewport`, not `metadata`.
 - Page titles keep the `"<Title> — FullControlMTG"` format (root template is `'%s'`); `og:title` on detail pages should be the bare title.
-- A page-level `openGraph` replaces the root object (no deep merge), so repeat `siteName`/`type`/`locale` when overriding it.
+- A page-level `openGraph` replaces the root object (no deep merge), so repeat `siteName`/`type`/`locale` when overriding it. Same for `twitter` (repeat `card: 'summary_large_image'`, otherwise it falls back to `summary`).
+- OG image `alt` is a static export. A per-page alt needs `generateImageMetadata`, which changes the image URL to `/opengraph-image/<id>`, so deck images use a generic alt.
+- Deck embed: cover image with `object-fit: contain` on `#0d0d1a`, no overlay; Discord bar uses the site-wide `BRAND_THEME_COLOR` (no per-deck color rules).
 - `next/og` (satori) needs a static TTF, not the variable Google font, hence the committed `src/assets/fonts/SpaceGrotesk-Bold.ttf`.
 
 ## Card reference system (`[[Card Name]]`)
