@@ -4,8 +4,8 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#0d0d1a] py-10 mt-20">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid gap-8 sm:grid-cols-3">
-          <div>
+        <div className="grid gap-8 sm:grid-cols-3 sm:justify-items-center">
+          <div className="sm:max-w-xs">
             <h3 className="font-display text-lg font-semibold text-[#7dd3fc] mb-3">
               FullControlMTG
             </h3>
