@@ -20,8 +20,8 @@ test('absoluteUrl passes http(s) URLs through unchanged', () => {
   assert.equal(absoluteUrl(http), http);
 });
 
-test('loadOgImageSrc returns a PNG data URL for a local public asset', async () => {
-  const src = await loadOgImageSrc('/data/decks/izzet-delver/assets/decklist.png');
+test('loadOgImageSrc returns a PNG data URL for a local content image', async () => {
+  const src = await loadOgImageSrc('/data/decks/izzet-delver/img/decklist.png');
   assert.match(src, /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/);
 });
 
@@ -31,9 +31,9 @@ test('loadOgImageSrc returns http(s) URLs unchanged', async () => {
 });
 
 test('loadOgImageSrc returns null for missing, undefined or unsupported paths', async () => {
-  assert.equal(await loadOgImageSrc('/data/decks/nope/assets/missing.png'), null);
+  assert.equal(await loadOgImageSrc('/data/decks/nope/img/missing.png'), null);
   assert.equal(await loadOgImageSrc(undefined), null);
-  assert.equal(await loadOgImageSrc('/data/decks/izzet-delver/assets/decklist.txt'), null);
+  assert.equal(await loadOgImageSrc('/data/decks/izzet-delver/img/decklist.txt'), null);
   assert.equal(await loadOgImageSrc('/../package.json'), null);
 });
 
