@@ -208,7 +208,8 @@ Links shared on Discord, iMessage, social apps, etc. render a preview card from 
 - **Site defaults** live in the root `metadata` in `src/app/layout.jsx`: `metadataBase` (absolute URLs), site name, description, `twitter:card=summary_large_image`. The browser/Discord theme color is set via `viewport.themeColor`, not `metadata`.
 - **`src/lib/site.js`** holds `SITE_URL` (`https://fullcontrolmtg.com`, apex, no trailing slash), `SITE_NAME`, `SITE_DESCRIPTION`, `BRAND_THEME_COLOR` and `absoluteUrl(path)`. Use `absoluteUrl` for any URL that leaves the site (e.g. share links).
 - **Embed images** use the Next.js `opengraph-image.jsx` file convention (`next/og` `ImageResponse`); Next adds `og:image`/`twitter:image` automatically, so pages don't set `openGraph.images`. `src/app/opengraph-image.jsx` is the site default. Every embed image must be statically generated — check for `○`/`●` in the `next build` route table. `src/lib/og.js` provides `OG_SIZE`, `loadOgImageSrc()` (turns `/data/...` assets into data URLs) and `loadDisplayFont()` (Space Grotesk Bold).
-- A page-level `openGraph` object **replaces** the root one rather than merging, so repeat `siteName`/`type`/`locale` if you set it.
+- A page-level `openGraph` object **replaces** the root one rather than merging, so repeat `siteName`/`type`/`locale` if you set it. The same goes for `twitter`: repeat `card: 'summary_large_image'`.
+- **Deck pages** (`src/app/decks/[slug]/`): `opengraph-image.jsx` shows the deck's cover `image` letterboxed on navy (or the title on navy when there is no image), and `generateViewport` sets `themeColor` from `deckThemeColor(normalizeColors(colors))`, which colors the Discord side bar.
 - **Deck `colors`** frontmatter (`[U, R]`, WUBRG order) is the structured color identity used for deck embeds. Keep it in sync with the color tags by hand.
 - `src/app/icon.jsx` and `src/app/apple-icon.jsx` generate the favicon and touch icon.
 
