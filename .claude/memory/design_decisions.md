@@ -30,10 +30,11 @@ Uniform, stacked sections that reflow cleanly at any width (the old asymmetric b
 - **Layout principle**: dimensions are derived from container width, not hardcoded breakpoints. `DeckSpread` is the canonical example — card width = `containerWidth / numCols`.
 
 ## Markdown data layer (src/lib/markdown.js)
-- `fs.readdirSync` + `fs.readFileSync` — server-only, runs at request time (or build time for static pages)
+- `fs.readdirSync` + `fs.readFileSync` — server-only, runs at request time (or build time for static pages); reads from `itemDir(...)` in `src/lib/contentPaths.js`
 - Slug = folder name (parent of `index.md`)
-- `IMAGE_FIELDS = ['image', 'coverImage', 'thumbnail']` — resolved from `./assets/x` to `/data/{type}/{slug}/assets/x`
-- Local image files must live under `public/data/` (Next.js serves `public/` as static assets)
+- `IMAGE_FIELDS = ['image', 'coverImage', 'thumbnail']` — resolved from `./img/x` to `/data/{folder}/{slug}/img/x` via `resolveLocalImage`; a missing file deletes the field (plus a build warning) so consumers render their fallback. Body `](./img/x)` refs are rewritten the same way (removed if missing)
+- Local image files live in `content/{folder}/{slug}/img/` and are served by `src/app/data/[type]/[slug]/img/[file]/route.js` — no copy into `public/`
+- `src/lib/og.js#loadOgImageSrc` maps `/data/...` URLs back to files with `assetFileFromUrl`; it does not read `public/`
 - No gray-matter — still uses js-yaml for consistency and simplicity
 - `getRecentItems(limit)` — merges all three types into a normalized slide shape (`type, slug, title, description, image, tag, href, cta, publishedOn`), sorted by `publishedOn` desc; ties break deck → video → blog, then slug. Tests in `markdown.test.mjs` (`npm test`, node:test, no extra deps)
 

@@ -15,6 +15,10 @@ The official website for FullControlMTG — decklists, gameplay content, and str
 ## Project Structure
 
 ```
+content/
+  decks/{slug}/           index.md + optional deck.txt + optional img/
+  blog/{slug}/            index.md + optional img/
+  videos/{slug}/          index.md + optional img/
 src/
   app/                    Next.js App Router pages and layout
     layout.jsx            Root layout (Header, Footer, fonts)
@@ -23,6 +27,7 @@ src/
     decks/                Decklists gallery + [slug] detail
     blog/                 Blog gallery + [slug] post
     content/              Video gallery
+    data/                 Route handler serving content images at /data/<folder>/<slug>/img/<file>
     products/             Products (placeholder)
     about/ support/ contact/
   components/
@@ -32,19 +37,15 @@ src/
                           DeckGallery, BlogGallery, ContentGallery (client)
                           MarkdownContent (client — card hover previews)
     deck/                 CardStack, DeckSpread (client), DecklistViewer
-  data/
-    decks/{slug}/         index.md + assets/ (images mirrored to public/data/)
-    blog/{slug}/          index.md + assets/
-    content/{slug}/       index.md + assets/
   lib/
     markdown.js           Data layer — fs-based, server-only
+    contentPaths.js       Content folder paths and local image resolution
     moxfield.js           Moxfield API fetch + parse utilities
     parseMarkdown.js      marked configured with [[Card Name]] → hover span extension
     site.js               Canonical site URL, name, description, absoluteUrl()
     og.js                 Build-time helpers for share-embed images (server-only)
   assets/fonts/           Space Grotesk Bold TTF (OFL) used to render embed images
-public/
-  data/                   Local image assets (mirrors src/data/ structure)
+public/                   Static files (content images are served from content/)
 ```
 
 ## Data Layer
@@ -53,7 +54,11 @@ All content is markdown files. No CMS, no backend.
 
 `src/lib/markdown.js` reads every `index.md` at request time using Node's `fs` module (server-only). Frontmatter is parsed with js-yaml. The slug for each item is its **folder name**, not the filename (which is always `index.md`).
 
-Local image assets in frontmatter (`./assets/image.jpg`) resolve to `/data/{type}/{slug}/assets/filename.jpg`. Place those files under `public/data/` with the matching path — e.g. `public/data/decks/my-deck/assets/cover.jpg`.
+Each item is a folder under `content/` (`decks/`, `blog/`, `videos/`). Note that videos live in `content/videos/` while the route stays `/content`.
+
+Put images in the item's `img/` folder and reference them as `./img/<file>` in frontmatter (`image`, `coverImage`, `thumbnail`) or in the body (`![alt](./img/<file>)`). They are served by Next straight from `content/` at `/data/{folder}/{slug}/img/{file}` — e.g. `content/decks/my-deck/img/cover.jpg` → `/data/decks/my-deck/img/cover.jpg`. Supported: png, jpg/jpeg, webp, gif, avif.
+
+If a referenced image is missing, the build logs a `[content] missing image: ...` warning, the frontmatter field is dropped (the UI shows its fallback) and body images are removed.
 
 External URLs (Scryfall, YouTube) pass through unchanged.
 
@@ -61,7 +66,7 @@ External URLs (Scryfall, YouTube) pass through unchanged.
 
 ### Decklist
 
-1. Create `src/data/decks/{slug}/index.md`
+1. Create `content/decks/{slug}/index.md`
 2. Add frontmatter:
 
 ```yaml
@@ -77,7 +82,7 @@ tags:
   - Red
 colors: [U, R]                 # color identity, W U B R G letters in WUBRG order; [] = colorless
 moxfieldUrl: "https://moxfield.com/decks/aBcDeFgHiJkLmN"  # ID is derived from this
-image: "./assets/cover.jpg"    # or a Scryfall art URL
+image: "./img/cover.jpg"       # or a Scryfall art URL
 publishedOn: "2025-01-15"
 updatedAt: "2025-03-01"        # optional
 published: false               # optional — omit or true to publish; false hides from all listings
@@ -107,9 +112,11 @@ Standout cards worth highlighting.
 ### April 1, 2026 | Patch Title
 Changelog entries — newest first, each update as an H3 with `{Date} | {Title}`.
 ```
-4. Drop images in `public/data/decks/{slug}/assets/`.
+4. Drop images in `content/decks/{slug}/img/`.
 
 ### Blog Post
+
+Create `content/blog/{slug}/index.md`:
 
 ```yaml
 ---
@@ -120,12 +127,14 @@ publishedOn: "2025-03-01"
 published: false               # optional — omit or true to publish; false hides from all listings
 tags:
   - strategy
-coverImage: "./assets/cover.jpg"  # or external URL
+coverImage: "./img/cover.jpg"     # or external URL
 featured: true
 ---
 ```
 
 ### Content (YouTube)
+
+Create `content/videos/{slug}/index.md`:
 
 ```yaml
 ---
@@ -133,7 +142,7 @@ title: "Video Title"
 description: "Short description."
 youtubeId: "dQw4w9WgXcQ"
 youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-thumbnail: "./assets/thumb.jpg"   # defaults to YouTube's maxresdefault if omitted
+thumbnail: "./img/thumb.jpg"      # defaults to YouTube's maxresdefault if omitted
 relatedDeckSlug: "deck-slug"      # optional — links to a deck page
 tags:
   - deck-tech
@@ -155,7 +164,7 @@ On hover, the Scryfall card image appears following the cursor. This works in bo
 
 ## Decklist (deck.txt)
 
-Each deck folder can optionally include a `src/data/decks/{slug}/deck.txt` file. This serves two purposes:
+Each deck folder can optionally include a `content/decks/{slug}/deck.txt` file. This serves two purposes:
 
 1. **Moxfield fallback** — if the Moxfield API is unavailable or the deck has no `moxfieldUrl`, the page renders the decklist from the local file instead.
 2. **Custom card ordering** — cards are displayed in the order they appear in `deck.txt`, so you can control how the visual deck spread is arranged.
@@ -191,7 +200,7 @@ Card images are resolved from card names to Scryfall image URLs and stored in `.
 
 | Stage | What happens |
 |---|---|
-| `npm run build` | `prebuild` runs `scripts/warm-cache.js` first — reads every `deck.txt`, batches all unique card names into `POST /cards/collection` calls (75 at a time), writes results to `.cache/scryfall-cards.json`. `next build` then pre-renders all deck pages reading entirely from the warm cache — zero Scryfall calls during render. |
+| `npm run build` | `prebuild` runs `scripts/warm-cache.js` first — reads every `content/decks/*/deck.txt`, batches all unique card names into `POST /cards/collection` calls (75 at a time), writes results to `.cache/scryfall-cards.json`. `next build` then pre-renders all deck pages reading entirely from the warm cache — zero Scryfall calls during render. |
 | `docker build` | The populated `.cache/` is copied from the build stage into the serve image (`COPY --from=build /app/.cache ./.cache`), so the cache is baked in and available from the first request. |
 | `npm run dev` | `prebuild` does not run. The cache is read lazily — missing cards are fetched from Scryfall on the first page visit and written to the file. |
 | Running container | Cache reads only. Any write (missing card fetched at runtime) is ephemeral — lost on the next `docker compose up --build`. Rebuild to make new cards permanent. |
