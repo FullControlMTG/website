@@ -9,6 +9,7 @@ tags:
   - Blue
   - Green
   - White
+colors: [W, U, G]
 moxfieldUrl: "https://moxfield.com/decks/IAc-J_LTj06hotOU5eRLrA"
 image: "./assets/decklist.png"
 publishedOn: "2026-07-11"

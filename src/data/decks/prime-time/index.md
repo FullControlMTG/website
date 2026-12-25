@@ -6,6 +6,7 @@ tags:
   - Timeless
   - Combo
   - Green
+colors: [G]
 moxfieldUrl: "https://moxfield.com/decks/cXYqTt6LW0-nl5GkSUR2VQ"
 image: "./assets/decklist.png"
 publishedOn: "2026-03-29"

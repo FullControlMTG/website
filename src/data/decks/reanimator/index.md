@@ -8,6 +8,7 @@ tags:
   - Reanimator
   - Blue
   - Black
+colors: [U, B]
 publishedOn: "2026-07-16"
 published: true
 updatedAt: "2026-07-16"

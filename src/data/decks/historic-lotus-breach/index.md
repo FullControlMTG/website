@@ -7,6 +7,7 @@ tags:
   - Combo
   - Blue
   - Red
+colors: [U, R]
 moxfieldUrl: "https://moxfield.com/decks/6yygz0ROXkOHJxngcGt_Xw"
 image: "./assets/decklist.png"
 publishedOn: "2026-01-12"

@@ -6,6 +6,7 @@ tags:
   - Timeless
   - Combo
   - Red
+colors: [R]
 moxfieldUrl: "https://moxfield.com/decks/q3kYnKkhT0aSVNvN6mew6g"
 image: "./assets/decklist.png"
 publishedOn: "2026-03-29"

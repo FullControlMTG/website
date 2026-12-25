@@ -8,6 +8,7 @@ tags:
   - Tempo
   - Blue
   - Red
+colors: [U, R]
 moxfieldUrl: "https://moxfield.com/decks/sAuaZvcKNkuHt2gw30w_gA"
 image: "./assets/decklist.png"
 publishedOn: "2026-05-07"

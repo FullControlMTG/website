@@ -5,7 +5,9 @@ category: "Historic"
 tags:
   - Historic
   - Combo
+  - Black
   - Green
+colors: [B, G]
 moxfieldUrl: "https://moxfield.com/decks/1REBMJ67t0WzNbpmv7W0DQ"
 image: "./assets/decklist.png"
 publishedOn: "2026-04-09"

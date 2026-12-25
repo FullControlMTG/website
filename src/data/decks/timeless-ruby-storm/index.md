@@ -7,6 +7,7 @@ tags:
   - Storm
   - Combo
   - Red
+colors: [R]
 moxfieldUrl: "https://moxfield.com/decks/6Vy5H_56nEe2cC2_LPlanw"
 image: "./assets/decklist.png"
 publishedOn: "2026-04-03"

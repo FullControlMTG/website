@@ -69,6 +69,9 @@ commander: "Commander Name"    # EDH only
 tags:
   - tag-one
   - tag-two
+  - Blue                       # color tags (White/Blue/Black/Red/Green) drive the gallery filter
+  - Red
+colors: [U, R]                 # color identity, W U B R G letters in WUBRG order; [] = colorless
 moxfieldUrl: "https://moxfield.com/decks/aBcDeFgHiJkLmN"  # ID is derived from this
 image: "./assets/cover.jpg"    # or a Scryfall art URL
 publishedOn: "2025-01-15"
@@ -77,6 +80,8 @@ published: false               # optional — omit or true to publish; false hid
 featured: true                 # shows in hero carousel and homepage
 ---
 ```
+
+`colors` is the structured color identity used by features such as share embeds. Keep it in sync with the color tags by hand: every color in `colors` needs its matching tag (`W` → `White`, `U` → `Blue`, `B` → `Black`, `R` → `Red`, `G` → `Green`), and every color tag needs its letter in `colors`. `npm test` fails if they drift apart. Helpers live in `src/lib/colors.js` (`normalizeColors`, `deckThemeColor`).
 
 3. Add a markdown body below the frontmatter using this standard section template:
 

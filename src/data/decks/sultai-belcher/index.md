@@ -8,6 +8,7 @@ tags:
   - Blue
   - Black
   - Green
+colors: [U, B, G]
 moxfieldUrl: "https://moxfield.com/decks/uRrhiAmM6U-qBJUZCcW95Q"
 image: "./assets/decklist.png"
 publishedOn: "2026-03-13"
