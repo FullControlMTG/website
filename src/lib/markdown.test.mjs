@@ -30,18 +30,19 @@ test('getRecentItems returns contract-shaped items in sorted order', () => {
   assert.deepEqual(items, [...items].sort(compareRecentItems));
   const expected = {
     deck: { cta: 'View Decklist', href: (i) => `/decks/${i.slug}` },
-    video: { cta: 'Watch Now', tag: 'Video', href: (i) => i.href.startsWith('https://') && i.href },
+    video: { cta: 'Watch Now', tag: 'Video', href: /^https:\/\// },
     blog: { cta: 'Read Post', tag: 'Blog', href: (i) => `/blog/${i.slug}` },
   };
   for (const i of items) {
     const e = expected[i.type];
     assert.ok(e, `unknown type ${i.type}`);
     assert.equal(i.cta, e.cta);
-    assert.equal(i.href, e.href(i));
+    if (e.href instanceof RegExp) assert.match(i.href, e.href);
+    else assert.equal(i.href, e.href(i));
     if (e.tag) assert.equal(i.tag, e.tag);
     assert.ok(i.title && i.tag && i.publishedOn, `${i.type}:${i.slug} missing fields`);
   }
-  assert.ok(new Set(items.map((i) => i.type)).size === 3, 'mixes all three types');
+  assert.equal(new Set(items.map((i) => i.type)).size, 3, 'mixes all three types');
 });
 
 test('getRecentItems excludes published: false items', () => {
@@ -53,6 +54,7 @@ test('getRecentItems excludes published: false items', () => {
       return yaml.load(raw.split(/^---$/m)[1])?.published === false;
     }).map((slug) => `${type}:${slug}`),
   );
+  assert.ok(unpublished.length > 0, 'fixture data has no published: false items to check');
   const keys = new Set(getRecentItems(1000).map((i) => `${i.type}:${i.slug}`));
   for (const key of unpublished) assert.ok(!keys.has(key), `${key} should be excluded`);
 });
