@@ -13,10 +13,7 @@ export default function ShareButton({ url, title, text, className = '', label })
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  async function handleClick(e) {
-    // Cards may sit inside clickable containers; keep the click on the button.
-    e.preventDefault();
-    e.stopPropagation();
+  async function handleClick() {
     const result = await shareOrCopy(navigator, { url, title, text });
     const message = STATUS_TEXT[result];
     if (!message) return;
