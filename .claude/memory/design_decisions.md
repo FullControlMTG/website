@@ -20,6 +20,7 @@ Uniform, stacked sections that reflow cleanly at any width (the old asymmetric b
 
 ## Component conventions
 - `DeckCard` / `BlogCard` / `VideoCard` — gallery card components, consistent hover lift + border glow
+- `ShareButton` — the only client piece of share UI; server components (deck/blog pages, `VideoCard`) render it with an absolute `url` (`absoluteUrl()` for site pages; `fm.youtubeUrl` for videos, which have no page). Pass `label="Share"` for icon + text; omit it for icon-only. Never nest it inside a card's `<a>`.
 - `HeroCarousel` — self-contained with auto-advance timeout (re-armed per slide); cleans up on unmount; handles internal (`next/link`) and external (`<a target="_blank">`) CTAs
 - Gallery pages (Decks, Blog, Content) pass data from server page → client gallery component (`DeckGallery`, `BlogGallery`, `ContentGallery`) which handles search + tag filter state
 - `DeckDetail` fetches Moxfield first; on failure falls back to `deck.txt`; gracefully degrades to a Moxfield link if neither is available
