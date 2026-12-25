@@ -8,9 +8,9 @@ const MONO_THEME_COLORS = {
   R: '#e0442e',
   G: '#2e9e57',
 };
-const UNKNOWN_THEME_COLOR = '#7dd3fc';    // brand sky blue
-const COLORLESS_THEME_COLOR = '#9ca3af';  // colorless silver
-const MULTICOLOR_THEME_COLOR = '#d4af37'; // multicolor gold
+const UNKNOWN_THEME_COLOR = '#7dd3fc';
+const COLORLESS_THEME_COLOR = '#9ca3af';
+const MULTICOLOR_THEME_COLOR = '#d4af37';
 
 // Returns: WUBRG-ordered, deduped, uppercase array; drops invalid entries.
 // Returns null when raw is undefined/null or not an array (unknown).
