@@ -52,8 +52,9 @@ Uniform, stacked sections that reflow cleanly at any width (the old asymmetric b
 - `.mtg-card-ref` in `globals.css` — teal color (`var(--color-link)`), `cursor: help`, no underline
 
 ## Comments policy
-Only three comments exist in the codebase, all explaining non-obvious constraints:
+Only a few comments exist in the codebase, all explaining non-obvious constraints:
 1. `lib/moxfield.js` — unofficial API, server-side only note
 2. `lib/markdown.js` — why js-yaml instead of gray-matter
 3. `app/contact/ContactForm.jsx` — form backend hookup needed
+4. `lib/blogEmbed.js` — why `breakLigatures` exists (Satori ligature measuring bug)
 JSX section labels and JSDoc blocks were deliberately removed.
