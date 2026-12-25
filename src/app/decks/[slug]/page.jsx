@@ -8,7 +8,6 @@ import { parseDeckTxt } from '@/lib/parseDeckTxt';
 import { enrichWithScryfallImages } from '@/lib/scryfall';
 import DecklistViewer from '@/components/deck/DecklistViewer';
 import TagBadge from '@/components/ui/TagBadge';
-import { deckThemeColor, normalizeColors } from '@/lib/colors';
 import { SITE_NAME } from '@/lib/site';
 
 export const dynamicParams = false;
@@ -29,12 +28,6 @@ export async function generateMetadata({ params }) {
     openGraph: { title, description, type: 'website', url: `/decks/${slug}`, siteName: SITE_NAME, locale: 'en_US' },
     twitter: { title, description, card: 'summary_large_image' },
   };
-}
-
-export async function generateViewport({ params }) {
-  const { slug } = await params;
-  const colors = normalizeColors(getDeckBySlug(slug)?.frontmatter.colors);
-  return { themeColor: deckThemeColor(colors) };
 }
 
 export default async function DeckDetailPage({ params }) {
