@@ -22,7 +22,9 @@ Next.js 15 (App Router) + React 19 + Tailwind CSS v4. Server-rendered, Docker de
 ```
 src/
   app/                    Next.js App Router
-    layout.jsx            Root layout
+    layout.jsx            Root layout (site-wide metadata + viewport themeColor)
+    opengraph-image.jsx   Default share-embed image (static)
+    icon.jsx apple-icon.jsx  Generated favicon / touch icon
     globals.css           Global styles + @theme tokens
     page.jsx              Landing
     decks/page.jsx        Deck gallery
@@ -48,6 +50,9 @@ src/
     moxfield.js           Server-only Moxfield fetch + parse
     parseDeckTxt.js       Parses deck.txt into the same shape as buildDecklist()
     scryfall.js           Server-only Scryfall image enrichment for deck.txt cards
+    site.js               SITE_URL / SITE_NAME / SITE_DESCRIPTION / BRAND_THEME_COLOR + absoluteUrl()
+    og.js                 Server-only OG image helpers (OG_SIZE, loadOgImageSrc, loadDisplayFont)
+  assets/fonts/           SpaceGrotesk-Bold.ttf + OFL.txt (for next/og rendering)
 scripts/
   warm-cache.js           Prebuild script — populates .cache/scryfall-cards.json before next build
 .cache/

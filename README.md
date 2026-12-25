@@ -39,6 +39,9 @@ src/
     markdown.js           Data layer — fs-based, server-only
     moxfield.js           Moxfield API fetch + parse utilities
     parseMarkdown.js      marked configured with [[Card Name]] → hover span extension
+    site.js               Canonical site URL, name, description, absoluteUrl()
+    og.js                 Build-time helpers for share-embed images (server-only)
+  assets/fonts/           Space Grotesk Bold TTF (OFL) used to render embed images
 public/
   data/                   Local image assets (mirrors src/data/ structure)
 ```
@@ -192,6 +195,17 @@ If a card is missing from the cache at runtime, `enrichWithScryfallImages` resol
 ## Moxfield Integration
 
 The deck detail page fetches live data (card count, views, likes, full decklist) from the unofficial Moxfield API server-side at build time. Because this runs during `next build` on the Next.js server, there are no CORS restrictions. Data is baked into the static HTML and only refreshes on the next deploy. The page renders fully from local markdown if the fetch fails — falling back to `deck.txt` if one exists, or a link to Moxfield otherwise.
+
+## Share Embeds
+
+Links shared on Discord, iMessage, social apps, etc. render a preview card from Open Graph / Twitter tags.
+
+- **Site defaults** live in the root `metadata` in `src/app/layout.jsx`: `metadataBase` (absolute URLs), site name, description, `twitter:card=summary_large_image`. The browser/Discord theme color is set via `viewport.themeColor`, not `metadata`.
+- **`src/lib/site.js`** holds `SITE_URL` (`https://fullcontrolmtg.com`, apex, no trailing slash), `SITE_NAME`, `SITE_DESCRIPTION`, `BRAND_THEME_COLOR` and `absoluteUrl(path)`. Use `absoluteUrl` for any URL that leaves the site (e.g. share links).
+- **Embed images** use the Next.js `opengraph-image.jsx` file convention (`next/og` `ImageResponse`); Next adds `og:image`/`twitter:image` automatically, so pages don't set `openGraph.images`. `src/app/opengraph-image.jsx` is the site default. Every embed image must be statically generated — check for `○`/`●` in the `next build` route table. `src/lib/og.js` provides `OG_SIZE`, `loadOgImageSrc()` (turns `/data/...` assets into data URLs) and `loadDisplayFont()` (Space Grotesk Bold).
+- A page-level `openGraph` object **replaces** the root one rather than merging, so repeat `siteName`/`type`/`locale` if you set it.
+- **Deck `colors`** frontmatter (`[U, R]`, WUBRG order) is the structured color identity used for deck embeds. Keep it in sync with the color tags by hand.
+- `src/app/icon.jsx` and `src/app/apple-icon.jsx` generate the favicon and touch icon.
 
 ## Theme
 

@@ -36,6 +36,14 @@ Uniform, stacked sections that reflow cleanly at any width (the old asymmetric b
 - No gray-matter — still uses js-yaml for consistency and simplicity
 - `getRecentItems(limit)` — merges all three types into a normalized slide shape (`type, slug, title, description, image, tag, href, cta, publishedOn`), sorted by `publishedOn` desc; ties break deck → video → blog, then slug. Tests in `markdown.test.mjs` (`npm test`, node:test, no extra deps)
 
+## Share embeds
+- Canonical URL is the apex `https://fullcontrolmtg.com` (Traefik only routes the apex). `metadataBase` is set once in the root layout from `SITE_URL`.
+- Embed images use the `opengraph-image.jsx` file convention and must be statically generated at build; pages never set `openGraph.images` by hand.
+- Theme color goes through `viewport` / `generateViewport`, not `metadata`.
+- Page titles keep the `"<Title> — FullControlMTG"` format (root template is `'%s'`); `og:title` on detail pages should be the bare title.
+- A page-level `openGraph` replaces the root object (no deep merge), so repeat `siteName`/`type`/`locale` when overriding it.
+- `next/og` (satori) needs a static TTF, not the variable Google font, hence the committed `src/assets/fonts/SpaceGrotesk-Bold.ttf`.
+
 ## Card reference system (`[[Card Name]]`)
 - `src/lib/parseMarkdown.js` — marked configured with a custom inline extension; converts `[[Card Name]]` → `<span class="mtg-card-ref" data-card="Card Name">Card Name</span>`
 - `src/components/ui/MarkdownContent.jsx` — `'use client'`; renders HTML via `dangerouslySetInnerHTML`; intercepts `mousemove` on `[data-card]` spans; shows Scryfall card image tooltip following the cursor with viewport clamping
