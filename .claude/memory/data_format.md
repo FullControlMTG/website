@@ -36,8 +36,9 @@ After parsing, `src/lib/scryfall.js` enriches each card with `imageUrl` from `.c
 title: "string"           # required
 description: "string"     # required — used on cards and detail page
 category: "Commander"     # required — format label
-tags:                     # required
+tags:                     # required — include color tags (White/Blue/Black/Red/Green); the gallery filter uses them
   - tag
+colors: [U, R]            # expected on every deck (tests enforce it) — color identity, uppercase W U B R G in WUBRG order; [] = colorless
 commander: "Name"         # optional — EDH only
 moxfieldUrl: "https://moxfield.com/decks/aBcDeF"  # optional — ID is derived from this
 image: "./assets/cover.jpg"  # optional — or Scryfall URL
@@ -46,6 +47,12 @@ updatedAt: "2025-03-01"   # optional
 published: false          # optional — omit or set true to publish; false hides from all listings
 featured: true            # optional — appears in hero carousel and homepage
 ```
+### `colors` field
+- Structured color identity read by features (share embeds, theme color) via `src/lib/colors.js`: `normalizeColors(raw)` returns a WUBRG-ordered uppercase array, or `null` when the field is absent or not a list; `deckThemeColor(colors)` returns the embed/theme hex.
+- Absent field = unknown (treated as "no color info"). `[]` = explicitly colorless.
+- Maintained by hand. Do not derive it from the decklist.
+- **Authoring rule:** `colors` and the color tags in `tags` must always agree (`W`↔`White`, `U`↔`Blue`, `B`↔`Black`, `R`↔`Red`, `G`↔`Green`). Change both together. Color tags stay in `tags` because the gallery tag filter uses them. `src/lib/colors.test.mjs` fails if they drift.
+
 The markdown body uses a standard section template:
 
 ```markdown

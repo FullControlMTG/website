@@ -7,6 +7,7 @@ tags:
   - Aggro
   - White
   - Green
+colors: [W, G]
 moxfieldUrl: "https://moxfield.com/decks/aI-3PEZj_kWydNLB1qO6vA"
 image: "./assets/decklist.png"
 publishedOn: "2026-03-29"

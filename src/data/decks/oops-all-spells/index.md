@@ -6,6 +6,7 @@ tags:
   - Timeless
   - Combo
   - Black
+colors: [B]
 moxfieldUrl: "https://moxfield.com/decks/nLvi9lq9ckugCDuqTYMQGA"
 image: "./assets/decklist.png"
 publishedOn: "2026-03-13"

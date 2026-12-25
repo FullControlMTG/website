@@ -7,6 +7,7 @@ tags:
   - Aggro
   - Blue
   - Green
+colors: [U, G]
 moxfieldUrl: "https://moxfield.com/decks/D37HCn9xhkKeqxJxOo2_CQ"
 image: "./assets/decklist.png"
 publishedOn: "2026-03-29"
