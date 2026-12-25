@@ -35,8 +35,7 @@ export default async function BlogOpengraphImage({ params }) {
         }}
       >
         {cover && (
-          // eslint-disable-next-line jsx-a11y/alt-text
-          <img src={cover} width={size.width} height={size.height} style={{ ...fill, objectFit: 'cover' }} />
+          <img src={cover} alt="" width={size.width} height={size.height} style={{ ...fill, objectFit: 'cover' }} />
         )}
         {cover && (
           <div
