@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
   if (!deck) return {};
   const { title, description } = deck.frontmatter;
   return {
-    title: `${title} — FullControlMTG`,
+    title: `${title} — ${SITE_NAME}`,
     description,
     // Page-level openGraph/twitter replace the root objects, so repeat the site-wide fields.
     openGraph: { title, description, type: 'website', url: `/decks/${slug}`, siteName: SITE_NAME, locale: 'en_US' },
