@@ -13,7 +13,7 @@ type: project
 
 ## Landing page layout
 Uniform, stacked sections that reflow cleanly at any width (the old asymmetric bento grid with fixed row heights was dropped — it broke on mobile and odd aspect ratios):
-1. **Hero carousel** — full-width, `min(75svh, 620px)` tall (min 440px). Text bottom-aligned on mobile, centred on `md+`. Swipe on touch, arrows on `md+`, pauses on hover, timer resets on any navigation. Only the active slide's background is rendered (deck images are ~3MB each).
+1. **Hero carousel** — full-width, `min(75svh, 620px)` tall (min 440px). Text bottom-aligned on mobile, centred on `md+`. Swipe on touch, arrows on `md+`, pauses on hover, timer resets on any navigation. Only the active slide's background is rendered (deck images are ~3MB each). Slides come from `getRecentItems(15)`: the 15 newest published decks, videos and blog posts mixed by date, not just `featured` items.
 2. **Intro + explore tiles** — tagline plus three equal tiles (Decklists / Videos / Blog) with live counts; blurbs hidden on mobile so tiles stay a compact 3-up row.
 3. **Latest Decks / Latest Videos / From the Blog** — reuse `DeckCard` / `VideoCard` / `BlogCard`. `CardRow` (local to `page.jsx`) is a horizontal snap-scroll strip on mobile and a grid from `sm` up (decks 2→4 cols, videos/blog 3 cols).
 4. **About / Support CTA band** — closing panel.
@@ -34,6 +34,7 @@ Uniform, stacked sections that reflow cleanly at any width (the old asymmetric b
 - `IMAGE_FIELDS = ['image', 'coverImage', 'thumbnail']` — resolved from `./assets/x` to `/data/{type}/{slug}/assets/x`
 - Local image files must live under `public/data/` (Next.js serves `public/` as static assets)
 - No gray-matter — still uses js-yaml for consistency and simplicity
+- `getRecentItems(limit)` — merges all three types into a normalized slide shape (`type, slug, title, description, image, tag, href, cta, publishedOn`), sorted by `publishedOn` desc; ties break deck → video → blog, then slug. Tests in `markdown.test.mjs` (`npm test`, node:test, no extra deps)
 
 ## Card reference system (`[[Card Name]]`)
 - `src/lib/parseMarkdown.js` — marked configured with a custom inline extension; converts `[[Card Name]]` → `<span class="mtg-card-ref" data-card="Card Name">Card Name</span>`
