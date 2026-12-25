@@ -2,6 +2,7 @@ import { Space_Grotesk, Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import { BRAND_THEME_COLOR, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -14,9 +15,18 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: 'FullControlMTG',
-  description: 'Magic: The Gathering strategy, decklists, and gameplay content.',
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: '%s' },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    siteName: SITE_NAME,
+    type: 'website',
+    locale: 'en_US',
+  },
+  twitter: { card: 'summary_large_image' },
 };
+
+export const viewport = { themeColor: BRAND_THEME_COLOR };
 
 export default function RootLayout({ children }) {
   return (
