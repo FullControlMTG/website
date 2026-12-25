@@ -10,6 +10,7 @@ The official website for FullControlMTG — decklists, gameplay content, and str
 - **js-yaml** — YAML frontmatter parsing
 - **marked** — markdown body → HTML for deck and blog pages, with a custom `[[Card Name]]` extension
 - **@tailwindcss/typography** — `prose` classes for rendered markdown
+- **sharp** — re-encodes share-embed (Open Graph) images as JPEG so they stay ~100 KB instead of ~1 MB PNGs
 
 ## Project Structure
 
