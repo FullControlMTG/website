@@ -92,6 +92,8 @@ Fonts injected via CSS variables `--font-display` and `--font-sans` from `next/f
 - `npm run dev` → localhost:3000 (no prebuild; Scryfall cache populated lazily)
 - `npm run build` → runs `prebuild` (warm-cache.js) then `next build`
 - `npm start` → serve production build locally
+- `npm run lint` → ESLint
+- `npm test` → `node --test` (built-in runner; tests live next to the code as `*.test.mjs`)
 - Deploy: `docker compose down && docker system prune && docker compose up -d --build`
 
 ## Scryfall cache lifecycle

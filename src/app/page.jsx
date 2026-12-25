@@ -10,6 +10,7 @@ import {
   getFeaturedDecks,
   getFeaturedContent,
   getFeaturedPosts,
+  getRecentItems,
 } from '@/lib/markdown';
 
 function SectionHeader({ eyebrow, title, href, linkLabel }) {
@@ -74,24 +75,7 @@ export default function Landing() {
   const featuredContent = getFeaturedContent();
   const featuredPosts = getFeaturedPosts();
 
-  const heroSlides = [
-    ...featuredDecks.map((d) => ({
-      title: d.frontmatter.title,
-      description: d.frontmatter.description,
-      image: d.frontmatter.image,
-      tag: d.frontmatter.category,
-      href: `/decks/${d.slug}`,
-      cta: 'View Decklist',
-    })),
-    ...featuredContent.map((c) => ({
-      title: c.frontmatter.title,
-      description: c.frontmatter.description,
-      image: c.frontmatter.thumbnail,
-      tag: 'Video',
-      href: c.frontmatter.youtubeUrl,
-      cta: 'Watch Now',
-    })),
-  ];
+  const heroSlides = getRecentItems(15);
 
   const formats = [...new Set(allDecks.map((d) => d.frontmatter.category).filter(Boolean))];
 

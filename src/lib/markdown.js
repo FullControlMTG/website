@@ -76,6 +76,42 @@ export function getFeaturedDecks()   { return getAllDecks().filter((d) => d.fron
 export function getFeaturedPosts()   { return getAllPosts().filter((p) => p.frontmatter.featured); }
 export function getFeaturedContent() { return getAllContent().filter((c) => c.frontmatter.featured); }
 
+const RECENT_TYPE_ORDER = ['deck', 'video', 'blog'];
+
+function toRecentItem(type, { slug, frontmatter: fm }) {
+  const byType = {
+    deck:  { image: fm.image,      tag: fm.category ?? 'Decklist', href: `/decks/${slug}`, cta: 'View Decklist' },
+    video: { image: fm.thumbnail,  tag: 'Video',                   href: fm.youtubeUrl,    cta: 'Watch Now' },
+    blog:  { image: fm.coverImage, tag: 'Blog',                    href: `/blog/${slug}`,  cta: 'Read Post' },
+  };
+  return {
+    type,
+    slug,
+    title: fm.title,
+    description: fm.description,
+    ...byType[type],
+    publishedOn: fm.publishedOn,
+  };
+}
+
+export function compareRecentItems(a, b) {
+  return (
+    (Date.parse(b.publishedOn) || 0) - (Date.parse(a.publishedOn) || 0) ||
+    RECENT_TYPE_ORDER.indexOf(a.type) - RECENT_TYPE_ORDER.indexOf(b.type) ||
+    a.slug.localeCompare(b.slug)
+  );
+}
+
+export function getRecentItems(limit = 15) {
+  return [
+    ...getAllDecks().map((d) => toRecentItem('deck', d)),
+    ...getAllContent().map((c) => toRecentItem('video', c)),
+    ...getAllPosts().map((p) => toRecentItem('blog', p)),
+  ]
+    .sort(compareRecentItems)
+    .slice(0, limit);
+}
+
 export function readDeckTxt(slug) {
   const filePath = path.join(DATA_DIR, 'decks', slug, 'deck.txt');
   if (!fs.existsSync(filePath)) return null;
