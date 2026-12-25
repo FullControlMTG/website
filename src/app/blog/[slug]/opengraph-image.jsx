@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getAllPosts, getPostBySlug } from '@/lib/markdown';
-import { OG_CONTENT_TYPE, OG_SIZE, loadDisplayFont, loadOgImageSrc } from '@/lib/og';
+import { OG_CONTENT_TYPE, OG_SIZE, loadDisplayFont, loadOgImageSrc, toJpegResponse } from '@/lib/og';
 import { SITE_NAME } from '@/lib/site';
 import { breakLigatures, postByline, titleFontSize } from '@/lib/blogEmbed';
 
@@ -22,7 +22,7 @@ export default async function BlogOpengraphImage({ params }) {
   const byline = postByline(fm);
   const cover = await loadOgImageSrc(fm.coverImage);
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     (
       <div
         style={{
@@ -80,4 +80,5 @@ export default async function BlogOpengraphImage({ params }) {
       fonts: [{ name: 'Space Grotesk', data: await loadDisplayFont(), weight: 700, style: 'normal' }],
     },
   );
+  return toJpegResponse(image);
 }

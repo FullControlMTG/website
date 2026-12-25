@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { OG_CONTENT_TYPE, OG_SIZE, loadDisplayFont } from '@/lib/og';
+import { OG_CONTENT_TYPE, OG_SIZE, loadDisplayFont, toJpegResponse } from '@/lib/og';
 import { SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
 
 export const alt = `${SITE_NAME}: ${SITE_DESCRIPTION}`;
@@ -7,7 +7,7 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default async function OpengraphImage() {
-  return new ImageResponse(
+  const image = new ImageResponse(
     (
       <div
         style={{
@@ -36,4 +36,5 @@ export default async function OpengraphImage() {
       fonts: [{ name: 'Space Grotesk', data: await loadDisplayFont(), weight: 700, style: 'normal' }],
     },
   );
+  return toJpegResponse(image);
 }

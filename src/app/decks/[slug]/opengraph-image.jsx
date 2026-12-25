@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getAllDecks, getDeckBySlug } from '@/lib/markdown';
-import { OG_CONTENT_TYPE, OG_SIZE, loadDisplayFont, loadOgImageSrc } from '@/lib/og';
+import { OG_CONTENT_TYPE, OG_SIZE, loadDisplayFont, loadOgImageSrc, toJpegResponse } from '@/lib/og';
 import { SITE_NAME } from '@/lib/site';
 
 export const size = OG_SIZE;
@@ -48,7 +48,7 @@ export default async function DeckOpengraphImage({ params }) {
   const fm = getDeckBySlug(slug)?.frontmatter ?? {};
   const src = await loadOgImageSrc(fm.image);
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     (
       <div
         style={{
@@ -68,4 +68,5 @@ export default async function DeckOpengraphImage({ params }) {
       fonts: src ? undefined : [{ name: 'Space Grotesk', data: await loadDisplayFont(), weight: 700, style: 'normal' }],
     },
   );
+  return toJpegResponse(image);
 }
