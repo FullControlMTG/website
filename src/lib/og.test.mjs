@@ -31,10 +31,14 @@ test('encodeJpeg keeps the 1200x630 size, drops alpha and shrinks the payload', 
   assert.ok(jpeg.length < png.length, `jpeg ${jpeg.length}B should be smaller than png ${png.length}B`);
 });
 
-test('toJpegResponse re-encodes an image response body as JPEG', async () => {
+test('toJpegResponse re-encodes an image response body as JPEG and keeps its other headers', async () => {
   const png = await noisyRgbaPng();
-  const res = await toJpegResponse(new Response(png, { headers: { 'Content-Type': 'image/png' } }));
+  const cacheControl = 'public, immutable, no-transform, max-age=31536000';
+  const res = await toJpegResponse(
+    new Response(png, { headers: { 'Content-Type': 'image/png', 'Cache-Control': cacheControl } }),
+  );
   assert.equal(res.headers.get('content-type'), 'image/jpeg');
+  assert.equal(res.headers.get('cache-control'), cacheControl);
   const meta = await sharp(Buffer.from(await res.arrayBuffer())).metadata();
   assert.equal(meta.format, 'jpeg');
   assert.equal(meta.width, width);

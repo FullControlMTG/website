@@ -40,5 +40,7 @@ export function encodeJpeg(image) {
 
 export async function toJpegResponse(imageResponse) {
   const jpeg = await encodeJpeg(Buffer.from(await imageResponse.arrayBuffer()));
-  return new Response(jpeg, { headers: { 'Content-Type': OG_CONTENT_TYPE } });
+  const headers = new Headers(imageResponse.headers);
+  headers.set('Content-Type', OG_CONTENT_TYPE);
+  return new Response(jpeg, { headers });
 }
