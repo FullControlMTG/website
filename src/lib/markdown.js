@@ -16,7 +16,7 @@ function parseFrontmatter(rawContent) {
 // Local images ('./img/<file>') live in content/<folder>/<slug>/img/ and resolve to
 // /data/<folder>/<slug>/img/<file>. A missing file drops the field so consumers render fallbacks.
 const IMAGE_FIELDS = ['image', 'coverImage', 'thumbnail'];
-const BODY_IMAGE_RE = /!\[[^\]]*\]\((\.\/img\/[^)\s]+)(?:\s+"[^"]*")?\)/g;
+const BODY_IMAGE_RE = /(!\[[^\]]*\]\()(\.\/img\/[^)\s]+)((?:\s+"[^"]*")?\))/g;
 
 function resolveImageFields(type, slug, frontmatter) {
   for (const field of IMAGE_FIELDS) {
@@ -28,9 +28,9 @@ function resolveImageFields(type, slug, frontmatter) {
 }
 
 function resolveBodyImages(type, slug, body) {
-  return body.replace(BODY_IMAGE_RE, (image, ref) => {
+  return body.replace(BODY_IMAGE_RE, (_image, open, ref, close) => {
     const resolved = resolveLocalImage(type, slug, ref);
-    return resolved === undefined ? '' : image.replace(ref, resolved);
+    return resolved === undefined ? '' : `${open}${resolved}${close}`;
   });
 }
 

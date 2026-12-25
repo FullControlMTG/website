@@ -95,3 +95,9 @@ test('missing local images are dropped from frontmatter and body; existing ones 
   assert.equal(real.frontmatter.image, '/data/decks/real/img/cover.png');
   assert.equal(real.body.trim(), '![cover](/data/decks/real/img/cover.png "Cover")');
 });
+
+test('body image rewrite only touches the link target, not matching alt text', () => {
+  const md = '---\ntitle: T\npublishedOn: "2026-01-01"\n---\n![see ./img/cover.png](./img/cover.png)\n';
+  const [deck] = loadFixtureDecks({ 'decks/real/index.md': md, 'decks/real/img/cover.png': 'png' });
+  assert.equal(deck.body.trim(), '![see ./img/cover.png](/data/decks/real/img/cover.png)');
+});
