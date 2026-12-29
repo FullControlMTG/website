@@ -5,7 +5,7 @@ import os from 'os';
 import { execFileSync } from 'child_process';
 import path from 'path';
 import yaml from 'js-yaml';
-import { compareRecentItems, getRecentItems } from './markdown.js';
+import { compareRecentItems, getAllDecks, getRecentItems } from './markdown.js';
 
 const item = (type, slug, publishedOn) => ({ type, slug, publishedOn });
 
@@ -100,4 +100,12 @@ test('body image rewrite only touches the link target, not matching alt text', (
   const md = '---\ntitle: T\npublishedOn: "2026-01-01"\n---\n![see ./img/cover.png](./img/cover.png)\n';
   const [deck] = loadFixtureDecks({ 'decks/real/index.md': md, 'decks/real/img/cover.png': 'png' });
   assert.equal(deck.body.trim(), '![see ./img/cover.png](/data/decks/real/img/cover.png)');
+});
+
+test('published decks that ship img/decklist.png set it as their frontmatter image', () => {
+  for (const { slug, frontmatter } of getAllDecks()) {
+    const asset = path.join(process.cwd(), 'content', 'decks', slug, 'img', 'decklist.png');
+    if (!fs.existsSync(asset)) continue;
+    assert.equal(frontmatter.image, `/data/decks/${slug}/img/decklist.png`, `${slug} is missing image: "./img/decklist.png"`);
+  }
 });
