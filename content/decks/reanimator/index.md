@@ -9,6 +9,7 @@ tags:
   - Blue
   - Black
 colors: [U, B]
+image: "./img/decklist.png"
 publishedOn: "2026-07-16"
 published: true
 updatedAt: "2026-07-16"
